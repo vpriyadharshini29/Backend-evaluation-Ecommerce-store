@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}
+<div class="row"><div class="col-md-8 offset-md-2">
+  <div class="card p-4 card-glow">
+    <h4 class="mb-3">Pay with Razorpay</h4>
+    <p>Order #: {{ order.id }}</p>
+    <p>Amount: ₹{{ amount|floatformat:-2|add:'0' }}</p>
+    <form id="payment_form" method="post" action="{% url 'shop:payment_success' %}">{% csrf_token %}
+      <input type="hidden" id="razorpay_payment_id" name="razorpay_payment_id">
+      <button id="rzp-button" class="btn btn-primary">Pay Now</button>
+    </form>
+  </div>
+</div></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ amount }}",
+    "currency": "INR",
+    "name": "E-Shop",
+    "description": "Purchase",
+    "handler": function (response){
+        document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+        document.getElementById('payment_form').submit();
+    }
+};
+document.getElementById('rzp-button').onclick = function(e){e.preventDefault(); var rzp = new Razorpay(options); rzp.open(); return false;}
+</script>
+{% endblock %}

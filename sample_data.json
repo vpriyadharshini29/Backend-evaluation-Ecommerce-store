@@ -1,0 +1,110 @@
+[
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": {
+      "name": "Electronics",
+      "slug": "electronics"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": {
+      "name": "Clothing",
+      "slug": "clothing"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 3,
+    "fields": {
+      "name": "Home & Kitchen",
+      "slug": "home-kitchen"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Smartphone X10",
+      "slug": "smartphone-x10",
+      "description": "6.5-inch display, 128GB storage, 48MP camera.",
+      "price": "29999.00",
+      "gst_percent": 18,
+      "stock": 25,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Wireless Headphones",
+      "slug": "wireless-headphones",
+      "description": "Noise-cancelling over-ear headphones with Bluetooth 5.0.",
+      "price": "4999.00",
+      "gst_percent": 18,
+      "stock": 50,
+      "image": "https://images.unsplash.com/photo-1511367461989-f85a21fda167"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "category": 2,
+      "name": "Men's Cotton T-Shirt",
+      "slug": "mens-cotton-tshirt",
+      "description": "Soft and breathable 100% cotton round-neck T-shirt.",
+      "price": "799.00",
+      "gst_percent": 5,
+      "stock": 100,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "name": "Women's Denim Jacket",
+      "slug": "womens-denim-jacket",
+      "description": "Stylish blue denim jacket with metal buttons.",
+      "price": "1599.00",
+      "gst_percent": 5,
+      "stock": 60,
+      "image": "https://images.unsplash.com/photo-1520975918318-7b539cc91f9c"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+      "category": 3,
+      "name": "Electric Kettle",
+      "slug": "electric-kettle",
+      "description": "1.7L stainless steel kettle with auto shut-off.",
+      "price": "1299.00",
+      "gst_percent": 12,
+      "stock": 40,
+      "image": "https://images.unsplash.com/photo-1625239532530-31cf5dca29b6"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+      "category": 3,
+      "name": "Non-Stick Frying Pan",
+      "slug": "non-stick-frying-pan",
+      "description": "Durable non-stick pan suitable for all stovetops.",
+      "price": "899.00",
+      "gst_percent": 12,
+      "stock": 70,
+      "image": "https://images.unsplash.com/photo-1617196033474-58a7b8e8a29d"
+    }
+  }
+]

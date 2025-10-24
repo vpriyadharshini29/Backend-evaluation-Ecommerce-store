@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card card-glow p-3 mb-3">
+      <h6 class="mb-2">Categories</h6>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><a href="/shop/">All</a></li>
+        {% for c in categories %}<li class="list-group-item"><a href="{% url 'shop:product_list_by_category' c.slug %}">{{ c.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="row g-3">
+    {% for product in products %}
+      <div class="col-md-4">
+        <div class="card card-glow h-100 shadow-sm">
+          <!-- <img src="{{ product.image }}" class="card-img-top" style="height:180px;object-fit:cover"> -->
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text text-truncate">{{ product.description }}</p>
+            <p class="fw-bold">₹{{ product.price }}</p>
+            <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-sm btn-primary">View</a>
+            <a href="{% url 'shop:cart_add' product.id %}" class="btn btn-sm btn-outline-primary">Add to cart</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

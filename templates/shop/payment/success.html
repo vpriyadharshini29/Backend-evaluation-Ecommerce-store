@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+  <h3 class="text-success">Order Placed Successfully!</h3>
+  <p>Thank you {{ order.first_name }} {{ order.last_name }} — your order has been placed successfully.</p>
+  <p>We’ll send confirmation details to <strong>{{ order.email }}</strong>.</p>
+  <a href="{% url 'shop:invoice_pdf' order.id %}" class="btn btn-outline-primary">Download Invoice (PDF)</a>
+  <a href="{% url 'shop:product_list' %}" class="btn btn-link">Continue Shopping</a>
+</div>
+
+<!-- Auto-download invoice -->
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+      const invoiceUrl = "{% url 'shop:invoice_pdf' order.id %}";
+      const link = document.createElement('a');
+      link.href = invoiceUrl;
+      link.download = `Invoice_{{ order.id }}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+  });
+</script>
+{% endblock %}

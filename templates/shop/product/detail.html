@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="row">
+  <!-- <div class="col-md-6"><img src="{{ product.image }}" class="img-fluid rounded shadow"></div> -->
+  <div class="col-md-6">
+    <h2>{{ product.name }}</h2><p>{{ product.description }}</p>
+    <p class="h4">₹{{ product.price }} <small class="text-muted">GST {{ product.gst_percent }}%</small></p>
+    <a href="{% url 'shop:cart_add' product.id %}" class="btn btn-primary">Add to cart</a>
+  </div>
+</div>
+{% endblock %}

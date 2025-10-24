@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="p-3 gradient-1 card-glow">
+      <h6>Total Orders</h6><h3>{{ total_orders }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="p-3 gradient-2 card-glow">
+      <h6>Total Revenue</h6><h3>₹{{ total_revenue }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="p-3 gradient-3 card-glow">
+      <h6>Products</h6><h3>{{ total_products }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="p-3 bg-white card-glow">
+      <h6>Recent Orders</h6>
+      <ul class="list-group list-group-flush">
+        {% for o in recent_orders %}<li class="list-group-item">{{ o.id }} • {{ o.first_name }} • {% if o.paid %}<span class="badge bg-success">Paid</span>{% else %}<span class="badge bg-warning">Pending</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card p-3 card-glow">
+      <h5>Sales (Last 7 days)</h5>
+      <canvas id="salesChart" height="120"></canvas>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 card-glow">
+      <h5>Quick Actions</h5>
+      <a href="{% url 'shop:dashboard_orders' %}" class="btn btn-sm btn-outline-primary mb-2">View Orders</a>
+      <a href="{% url 'shop:dashboard_products' %}" class="btn btn-sm btn-outline-secondary mb-2">View Products</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('salesChart');
+const labels = {{ dates|safe }};
+const data = {{ sales|safe }};
+new Chart(ctx, {type: 'line', data: {labels: labels, datasets: [{label: 'Sales', data: data, fill: true, tension:0.3}]}, options: {plugins:{legend:{display:false}}}});
+</script>
+{% endblock %}

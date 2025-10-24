@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="card card-glow p-3">
+  <h4>Orders</h4>
+  <table class="table table-hover">
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Created</th><th>Paid</th><th>Invoice</th></tr></thead>
+    <tbody>
+      {% for o in orders %}<tr>
+        <td>{{ o.id }}</td><td>{{ o.first_name }} {{ o.last_name }}</td><td>{{ o.email }}</td><td>{{ o.created }}</td>
+        <td>{% if o.paid %}<span class="badge bg-success">Paid</span>{% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}</td>
+        <td><a class="btn btn-sm btn-outline-primary" href="{% url 'shop:invoice_pdf' o.id %}">Invoice</a></td>
+      </tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
